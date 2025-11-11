@@ -10,8 +10,8 @@
 #include <string.h>
 #include <unistd.h>
 #include <errno.h>
-#include <sys/ioctl.h>
-#include <net/if.h>
+// #include <sys/ioctl.h>
+// #include <net/if.h>
 
 int ptp_socket_init(struct ptp_config *config, int *event_fd, int *general_fd)
 {
@@ -128,12 +128,15 @@ int ptp_create_multicast_addr(const char *multicast_ip, uint16_t port,
     return 0;
 }
 
+// Not currently used, but could be used to bind to a specific interface
+// Would need to be implemented for non-Linux systems
+/*
 int ptp_bind_to_interface(int sockfd, const char *interface)
 {
     if (!interface) {
-        return 0; /* No specific interface requested */
+        return 0; // No specific interface requested
     }
-    
+
     if (setsockopt(sockfd, SOL_SOCKET, SO_BINDTODEVICE, 
                    interface, strlen(interface)) < 0) {
         perror("setsockopt SO_BINDTODEVICE failed");
@@ -142,6 +145,7 @@ int ptp_bind_to_interface(int sockfd, const char *interface)
     
     return 0;
 }
+*/
 
 int ptp_set_timestamping(int sockfd)
 {
